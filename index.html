@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chispa Real — 100% Gratis, Fotos desde el 1.er Momento y Solo Gente Real</title>
+  <title>Chispa Real — prototipo de app de citas gratis, sin muros de pago</title>
+  <meta name="description" content="Chispa Real es el prototipo de una app de citas donde mandar mensajes y fotos será gratis desde el primer momento. Pruébala y apúntate para saber cuándo abre." />
+  <link rel="canonical" href="https://jouli65.github.io/chispa-real/" />
+  <meta name="theme-color" content="#06070a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Chispa Real" />
+  <meta property="og:title" content="Chispa Real — citas sin muros de pago (prototipo)" />
+  <meta property="og:description" content="Prueba el prototipo: mensajes y fotos gratis desde el primer momento. Aún no ha abierto; los perfiles son de ejemplo." />
+  <meta property="og:url" content="https://jouli65.github.io/chispa-real/" />
+  <meta property="og:image" content="https://jouli65.github.io/chispa-real/logo.svg.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <style>
     :root {
@@ -811,13 +822,52 @@
       100% { transform: scale(0.95); opacity: 0.7; }
     }
 
-</style>
+
+    .proto-banner {
+      position: sticky; top: 0; z-index: 1000;
+      background: #fde047; color: #1c1917;
+      padding: 9px 16px; font-size: 13px; line-height: 1.45; text-align: center;
+    }
+    .proto-banner a { color: #1c1917; font-weight: 800; margin-left: 6px; }
+    .proto-kicker {
+      font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+      color: #fde047; font-weight: 800; margin-bottom: 8px;
+    }
+    .honest-footer {
+      max-width: 1100px; margin: 28px auto; padding: 0 16px 40px;
+      display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .honest-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px; padding: 20px; color: #e2e8f0; font-size: 13px; line-height: 1.55;
+    }
+    .honest-card h2 { font-size: 17px; color: #fff; margin-bottom: 8px; }
+    .honest-card ul { padding-left: 18px; margin-top: 8px; }
+    .honest-card input[type=email] {
+      width: 100%; margin-top: 10px; padding: 11px 12px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2); background: #0b0d12; color: #fff; font-size: 14px;
+    }
+    .honest-card button {
+      margin-top: 10px; width: 100%; padding: 11px; border: 0; border-radius: 12px;
+      background: #ff2e63; color: #fff; font-weight: 800; font-size: 14px; cursor: pointer;
+    }
+    .honest-card small { display: block; margin-top: 8px; color: #94a3b8; font-size: 11px; }
+  </style>
 
 </head>
 <body>
 
+  <!-- AVISO DE PROTOTIPO: debe verse siempre, antes que cualquier otra cosa -->
+  <div class="proto-banner" role="note">
+    <strong>🧪 Esto es un prototipo.</strong>
+    Chispa Real todavía no ha abierto. Los perfiles son personajes de ejemplo, no hay usuarios reales
+    y nada de lo que escribas o subas sale de tu navegador.
+    <a href="#lista-espera">Avísame cuando abra</a>
+  </div>
+
   <!-- PRESENTACIÓN OFICIAL CON LAS FRASES EXACTAS DE ISMAEL -->
   <section class="manifesto-banner">
+    <div class="proto-kicker">Lo que queremos construir</div>
     <div class="manifesto-main-quote">
       «¿Hasta las narices de pagar por mandar mensajes a una persona que te atrae? <span>Pues esta es GRATIS.</span>»
     </div>
@@ -825,7 +875,7 @@
       <div class="m-quote-pill">💬 «Si te gusta alguien a primera vista, <strong>no tiene que separarlo el euro</strong>.»</div>
       <div class="m-quote-pill">❤️ «<strong>Que el dinero no nos prive de nuestro gusto</strong>.»</div>
       <div class="m-quote-pill">📸 «<strong>Manda fotos y mensajes desde el primer momento</strong> sin pagar nada.»</div>
-      <div class="m-quote-pill">🛡️ «<strong>Gente falsa nula</strong>: solo personas reales con fotografía verificada.»</div>
+      <div class="m-quote-pill">🛡️ «<strong>Gente falsa nula</strong>: solo personas reales, con la foto comprobada.»</div>
       <div class="m-quote-pill" style="border-color:#ef4444; color:#fca5a5;">🚫 «<strong>Prohibido paisajes u objetos</strong>: 100% rostros y personas reales.»</div>
     </div>
   </section>
@@ -848,25 +898,16 @@
         <path d="M86 28 L90 32 L98 24" stroke="#042f2e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
       </svg>
       <div>
-        <h1>Chispa Real <span>100% GRATUITA · FOTOS DESDE EL MINUTO 1 · INGRESOS POR PUBLICIDAD PARA NOSOTROS</span></h1>
+        <h1>Chispa Real <span>PROTOTIPO · GRATIS · FOTOS Y MENSAJES DESDE EL MINUTO 1</span></h1>
       </div>
     </div>
     <div class="entrepreneur-badges">
 
       <!-- ESCUDO ANTI-BOTS Y PROTECCIÓN DE PERSONAS -->
       <button class="topbar-btn" style="border-color:#38bdf8; color:#7dd3fc; background:rgba(56,189,248,0.1);" onclick="openAntiBotModal()">
-        🛡️ Escudo Anti-Bots (100% Activo)
+        🛡️ Escudo anti-bots (previsto)
       </button>
 
-
-      <!-- CONTADOR EN VIVO DE USUARIOS REALES -->
-      <div style="display:flex; align-items:center; gap:8px; background:rgba(16,185,129,0.12); border:1px solid #10b981; border-radius:999px; padding:6px 14px; box-shadow:0 0 15px rgba(16,185,129,0.25);">
-        <span style="width:8px; height:8px; background:#10b981; border-radius:50%; box-shadow:0 0 8px #10b981; animation:pulse-live 1.5s infinite;"></span>
-        <div style="display:flex; flex-direction:column; line-height:1.2;">
-          <strong style="font-size:12px; color:#6ee7b7; font-weight:900;" id="liveUserCounter">1.842 Personas Usando la App</strong>
-          <span style="font-size:9px; color:#cbd5e1;" id="totalVisitsCounter">14.920 visitas totales acumuladas</span>
-        </div>
-      </div>
 
       <button class="topbar-btn" id="darkModeBtn" style="border-color:#a855f7; color:#d8b4fe; background:rgba(168,85,247,0.12);" onclick="toggleOledMode()">🌙 Modo Oscuro OLED</button>
       <button class="topbar-btn" style="border-color:#eab308; color:#fde047; background:rgba(234,179,8,0.12);" onclick="openProfileVisitorsModal()">👁️ Quién vio tu perfil (<span id="visitorsCountBadge">12</span>)</button>
@@ -876,10 +917,8 @@
       <button class="topbar-btn" onclick="openSearchModal()">🔍 Buscar Persona</button>
       <button class="topbar-btn" style="border-color:#38bdf8; color:#38bdf8; background:rgba(56,189,248,0.12);" onclick="openSettingsModal()">⚙️ Configuración</button>
       <button class="topbar-btn" style="border-color:#ec4899; color:#f472b6; background:rgba(236,72,153,0.12);" onclick="openSuggestionsModal()">💡 Sugerencias</button>
-      <button class="topbar-btn" style="border-color:#10b981; color:#34d399; background:rgba(16,185,129,0.12);" onclick="openPrivateAnalyticsModal()">📊 Analítica Privada</button>
       <div class="e-badge">📷 Fotos en Chat</div>
-      <div class="e-badge">🔒 Seguridad Cifrada E2E</div>
-      <button class="register-cta-btn" onclick="openRegisterModal()">➕ Crear Mi Perfil Real Gratis</button>
+      <button class="register-cta-btn" onclick="openRegisterModal()">➕ Probar a crear mi perfil</button>
     </div>
   </header>
 
@@ -895,45 +934,45 @@
       <!-- Pestaña 1: Likes con Fotografías Reales -->
       <div class="panel-content" id="tab-likes">
         <div class="section-label">
-          <span>Personas Reales (Haz clic para hablar gratis)</span>
+          <span>Perfiles de ejemplo (haz clic para probar el chat)</span>
         </div>
         <div class="likes-grid" id="likesGrid"></div>
 
         <!-- Bloque de Publicidad No Intrusiva que nos genera ingresos -->
         <div class="ethical-ad-box">
-          <span class="ad-badge">💰 Espacio Publicitario (Ingreso para Nosotros)</span>
+          <span class="ad-badge">💰 Espacio publicitario (ejemplo)</span>
           <h5>🍷 Plan Primera Cita — Puerto de Castro Urdiales</h5>
-          <p>Los restaurantes, cafeterías y marcas pagan a nuestra plataforma por aparecer aquí como plan recomendado para la primera cita. <strong>El usuario paga 0,00 € y nosotros cobramos al anunciante.</strong></p>
+          <p>Ejemplo de anuncio. La idea: restaurantes y cafeterías pagarán por aparecer aquí como plan para la primera cita. <strong>Tú pagarás 0,00 €.</strong></p>
         </div>
       </div>
 
       <!-- Pestaña 2: Cómo Nos Genera Ingresos a Nosotros -->
       <div class="panel-content" id="tab-ads" style="display:none;">
-        <div class="section-label"><span>Cómo Gana Dinero Nuestra App</span></div>
+        <div class="section-label"><span>Cómo se financiará sin cobrarte</span></div>
         <div class="shield-log-item">
           <strong>1. Patrocinios de Hostelería y «Primera Cita» (150€–300€/mes por local)</strong>
-          Bares, restaurantes y cines pagan por ofrecer su local cuando dos personas hacen Chispa en su ciudad.
+          Bares, restaurantes y cines pagarían por ofrecer su local cuando dos personas hagan Chispa en su ciudad.
         </div>
         <div class="shield-log-item">
           <strong>2. Banners Nativos No Intrusivos (Google AdSense / AdMob)</strong>
-          Cada vez que miles de usuarios navegan gratis y mandan mensajes o fotos, los anuncios discretos laterales generan ingresos por cada 1.000 impresiones (CPM) y por clic (CPC).
+          Anuncios discretos en los laterales, sin interrumpir las conversaciones.
         </div>
         <div class="shield-log-item">
           <strong>3. Efecto Expansión («Que se expanda»)</strong>
-          Al ser la única app donde mandar mensajes y fotos desde el primer momento es 100% gratis, la gente la recomienda sola sin gastar en marketing.
+          Si mandar mensajes y fotos es gratis desde el primer momento, confiamos en que la gente la recomiende.
         </div>
       </div>
 
       <!-- Pestaña 3: Seguridad -->
       <div class="panel-content" id="tab-security" style="display:none;">
-        <div class="section-label"><span>Seguridad Blindada</span></div>
+        <div class="section-label"><span>Seguridad: lo que vamos a construir</span></div>
         <div class="shield-log-item">
           <strong>1. Prohibidos los Avatares Falsos o Dibujos</strong>
-          Solo fotografías de personas verificadas con prueba de cámara en vivo.
+          Solo fotografías de personas, comprobadas con la cámara en vivo.
         </div>
         <div class="shield-log-item">
           <strong>2. Envío de Fotos Seguro desde el Primer Momento</strong>
-          Filtro inteligente anti-spam y cifrado de extremo a extremo en cada imagen enviada.
+          Filtro anti-spam y fotos protegidas. En esta demostración las fotos no se envían a nadie.
         </div>
         <div class="shield-log-item">
           <strong>3. Botón de Bloqueo Instantáneo y Expulsión de Bots</strong>
@@ -948,12 +987,12 @@
         <div class="profile-visual" id="cardVisual">
           <div class="stamp-badge stamp-like" id="stampLike">CHISPA</div>
           <div class="stamp-badge stamp-nope" id="stampNope">PASO</div>
-          <div class="verified-chip" id="cardVerified">✔️ Fotografía Real Verificada por Cámara</div>
+          <div class="verified-chip" id="cardVerified">🎭 Perfil de ejemplo</div>
           <div class="compatibility-chip" id="cardCompat">96% Afinidad</div>
 
           <div class="profile-overlay">
             <div class="profile-name" id="cardName">Lucía, 29</div>
-            <div class="profile-distance" id="cardMeta">📍 A 2 km · Arquitecta naval · En línea</div>
+            <div class="profile-distance" id="cardMeta">📍 A 2 km · Arquitecta naval · Perfil de ejemplo</div>
             <p class="profile-bio" id="cardBio">"Amante de las rabas del puerto los domingos, el surf en Oriñón y las buenas conversaciones sin rodeos."</p>
             <div class="tags-row" id="cardTags"></div>
             <div class="direct-btns-row">
@@ -980,7 +1019,7 @@
     <aside class="side-panel">
       <div class="chat-box">
         <div class="chat-header">
-          <img id="chatHeaderPhoto" class="chat-header-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Foto perfil" />
+          <img id="chatHeaderPhoto" class="chat-header-avatar" src="avatares/perfil-09.svg" alt="Foto perfil" />
           <div>
             <strong id="chatActiveName" style="font-size:15px;">Lucía, 29</strong>
             <div style="font-size:11px; color:var(--emerald);">🔒 Mensajes y Fotos Gratis desde el minuto 1</div>
@@ -988,7 +1027,7 @@
         </div>
 
         <div class="chat-messages" id="chatMessages">
-          <div class="msg them">¡Hola! Qué bien que aquí se vean fotografías reales y podamos mandarnos mensajes y fotos desde el primer momento sin pagar nada 😊</div>
+          <div class="msg them">(Mensaje de demostración) ¡Hola! Así sería hablar y mandarse fotos desde el primer momento sin pagar nada 😊</div>
           <div class="msg me">¡Tal cual! Si te gusta alguien a primera vista, no tiene que separarlo el euro.</div>
         </div>
 
@@ -1021,7 +1060,7 @@
   <!-- Modal Registro de Persona Real -->
   <div class="modal-backdrop" id="registerModal">
     <div class="modal-card">
-      <h2 style="font-size:19px; margin-bottom:6px;">➕ Alta de Persona Real (100% Gratis)</h2>
+      <h2 style="font-size:19px; margin-bottom:6px;">➕ Prueba cómo sería crear tu perfil</h2>
       <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
         ⚠️ <strong>NORMA INVIOLABLE:</strong> Prohibido subir paisajes, coches, mascotas o fotos de internet. <strong>Solo rostros y personas reales.</strong> El detector anti-bots rechaza cualquier foto que no sea de una persona.
       </p>
@@ -1038,12 +1077,12 @@
         <textarea id="regBio" rows="2" placeholder="Qué te apasiona y qué buscas..."></textarea>
       </div>
       <div class="form-field">
-        <label>Tu Fotografía Real (Obligatoria)</label>
+        <label>Una foto tuya (no sale de tu navegador)</label>
         <input type="file" id="regPhoto" accept="image/*" capture="user" />
       </div>
       <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
         <button class="register-cta-btn" style="background:#334155;" onclick="closeRegisterModal()">Cancelar</button>
-        <button class="register-cta-btn" onclick="submitRealProfile()">✔️ Publicar Mi Perfil Gratis</button>
+        <button class="register-cta-btn" onclick="submitRealProfile()">✔️ Guardar perfil de prueba</button>
       </div>
     </div>
   </div>
@@ -1054,11 +1093,11 @@
     const defaultProfiles = [
       {
         name: "Lucía, 29",
-        meta: "📍 A 2 km · Arquitecta naval · Foto verificada en cámara",
+        meta: "📍 A 2 km · Arquitecta naval · Perfil de ejemplo",
         bio: "Amante de las rabas del puerto los domingos, el surf en Oriñón y las buenas conversaciones sin rodeos.",
-        photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        photo: "avatares/perfil-09.svg",
         compat: "96% Afinidad",
-        tags: ["Foto Verificada", "Surf en Oriñón", "Arquitectura", "Fotos y Chat Gratis"],
+        tags: ["Perfil de ejemplo", "Surf en Oriñón", "Arquitectura", "Fotos y Chat Gratis"],
         icebreakers: [
           "¿Rabas en La Marinera o paseo por el rompeolas para empezar el domingo?",
           "Te mando foto de cómo está el mar hoy en Castro 🌊"
@@ -1066,11 +1105,11 @@
       },
       {
         name: "Elena, 32",
-        meta: "📍 A 4 km · Fotógrafa gastronómica · Foto verificada en cámara",
+        meta: "📍 A 4 km · Fotógrafa gastronómica · Perfil de ejemplo",
         bio: "Buscando cómplice para rutas de montaña por Cantabria, conciertos acústicos y probar cafeterías nuevas.",
-        photo: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+        photo: "avatares/perfil-05.svg",
         compat: "92% Afinidad",
-        tags: ["Foto Verificada", "Fotografía", "Rutas de montaña", "Fotos y Chat Gratis"],
+        tags: ["Perfil de ejemplo", "Fotografía", "Rutas de montaña", "Fotos y Chat Gratis"],
         icebreakers: [
           "Si tuvieras que hacerle una foto al mejor plato de Castro Urdiales, ¿cuál elegirías?",
           "¿Intercambiamos una foto de nuestro rincón favorito de Cantabria?"
@@ -1078,11 +1117,11 @@
       },
       {
         name: "Marta, 27",
-        meta: "📍 A 6 km · Diseñadora 3D · Foto verificada en cámara",
+        meta: "📍 A 6 km · Diseñadora 3D · Perfil de ejemplo",
         bio: "Creativa a tiempo completo. Me encantan los videojuegos indie, el cine de ciencia ficción y escapadas improvisadas.",
-        photo: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+        photo: "avatares/perfil-06.svg",
         compat: "95% Afinidad",
-        tags: ["Foto Verificada", "Diseño 3D", "Sci-Fi", "Fotos y Chat Gratis"],
+        tags: ["Perfil de ejemplo", "Diseño 3D", "Sci-Fi", "Fotos y Chat Gratis"],
         icebreakers: [
           "¿Cuál es esa película de ciencia ficción que podrías ver diez veces seguidas?",
           "¡Qué bueno poder hablar y mandar fotos desde el minuto uno sin muros de pago!"
@@ -1090,11 +1129,11 @@
       },
       {
         name: "Sofía, 31",
-        meta: "📍 A 3 km · Instructora de vela · Foto verificada en cámara",
+        meta: "📍 A 3 km · Instructora de vela · Perfil de ejemplo",
         bio: "El mar lo cura todo. Si sabes reírte de ti mismo y te gustan las puestas de sol desde Santa Ana, nos llevaremos genial.",
-        photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+        photo: "avatares/perfil-02.svg",
         compat: "98% Afinidad",
-        tags: ["Foto Verificada", "Vela", "Santa Ana", "Fotos y Chat Gratis"],
+        tags: ["Perfil de ejemplo", "Vela", "Santa Ana", "Fotos y Chat Gratis"],
         icebreakers: [
           "Prometo no marearme en el barco si tú eliges dónde tomamos algo al bajar a tierra ⛵",
           "¿La mejor puesta de sol de Castro se ve desde Santa Ana o desde mar adentro?"
@@ -1102,31 +1141,31 @@
       }
     ];
 
-    let profiles = JSON.parse(localStorage.getItem("chispa_real_profiles") || "null") || defaultProfiles;
+    let profiles = JSON.parse(localStorage.getItem("chispa_real_profiles_v2") || "null") || defaultProfiles;
 
     const incomingLikes = [
       {
         name: "Paula, 30",
         dist: "A 1,5 km",
-        photo: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80",
+        photo: "avatares/perfil-07.svg",
         bio: "Sumiller · Chat y fotos abiertos"
       },
       {
         name: "Clara, 28",
         dist: "A 3 km",
-        photo: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=500&q=80",
+        photo: "avatares/perfil-01.svg",
         bio: "Música indie · Chat y fotos abiertos"
       },
       {
         name: "Nerea, 31",
         dist: "A 2 km",
-        photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80",
+        photo: "avatares/perfil-10.svg",
         bio: "Ilustradora · Chat y fotos abiertos"
       },
       {
         name: "Irene, 26",
         dist: "A 5 km",
-        photo: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=500&q=80",
+        photo: "avatares/perfil-08.svg",
         bio: "Senderismo · Chat y fotos abiertos"
       }
     ];
@@ -1212,7 +1251,7 @@
 
     function submitRealProfile() {
       const name = document.getElementById("regName").value.trim() || "Nuevo Usuario, 30";
-      const meta = document.getElementById("regMeta").value.trim() || "📍 Recién verificado · En línea";
+      const meta = document.getElementById("regMeta").value.trim() || "📍 Tu perfil de prueba";
       const bio = document.getElementById("regBio").value.trim() || "Aquí para conocer gente real sin muros de pago.";
       const fileInput = document.getElementById("regPhoto");
 
@@ -1222,20 +1261,20 @@
           meta,
           bio,
           photo: photoUrl,
-          compat: "100% Real",
-          tags: ["Persona Real Verificada", "Fotos y Chat Gratis"],
+          compat: "Tu perfil",
+          tags: ["Perfil de prueba", "Fotos y Chat Gratis"],
           icebreakers: [`¡Hola ${name.split(',')[0]}! Bienvenido a Chispa Real 🔥`]
         };
         profiles.unshift(newP);
-        try { localStorage.setItem("chispa_real_profiles", JSON.stringify(profiles)); } catch(e) {}
+        try { localStorage.setItem("chispa_real_profiles_v2", JSON.stringify(profiles)); } catch(e) {}
         currentIndex = 0;
         
     // --- GESTIÓN DE CHATS ACTIVOS / PRESENTADOS ---
     const activeConversations = [
-      { name: "Lucía, 29", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80", lastMsg: "¡Hola! Qué bien poder hablar y mandarnos fotos gratis 😊" },
-      { name: "Elena, 32", photo: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80", lastMsg: "Me encanta la fotografía y las escapadas de fin de semana" },
-      { name: "Paula, 30", photo: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=300&q=80", lastMsg: "Te mandé un saludo por aquí, cuando quieras charlamos" },
-      { name: "Sofía, 31", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80", lastMsg: "La puesta de sol en Castro hoy ha sido increíble ⛵" }
+      { name: "Lucía, 29", photo: "avatares/perfil-09.svg", lastMsg: "¡Hola! Qué bien poder hablar y mandarnos fotos gratis 😊" },
+      { name: "Elena, 32", photo: "avatares/perfil-05.svg", lastMsg: "Me encanta la fotografía y las escapadas de fin de semana" },
+      { name: "Paula, 30", photo: "avatares/perfil-07.svg", lastMsg: "Te mandé un saludo por aquí, cuando quieras charlamos" },
+      { name: "Sofía, 31", photo: "avatares/perfil-02.svg", lastMsg: "La puesta de sol en Castro hoy ha sido increíble ⛵" }
     ];
 
     function renderChatsDrawer() {
@@ -1321,7 +1360,7 @@
           <img src="${p.photo}" alt="${p.name}" />
           <div class="chat-drawer-info">
             <strong>${p.name}</strong>
-            <span>${p.meta || p.bio || 'Verificada · En línea'}</span>
+            <span>${p.meta || p.bio || 'Perfil de ejemplo'}</span>
           </div>
           <button class="topbar-btn" style="background:#10b981; color:#042f2e; font-weight:800; border:none; padding:4px 10px;">Chatear</button>
         </div>
@@ -1346,7 +1385,7 @@
         chatMessages.innerHTML += `
           <div class="msg them" style="border:1px solid #10b981; background:rgba(16,185,129,0.1);">
             <div>🔓 <strong>¡Acceso Concedido!</strong></div>
-            <div style="font-size:11px; margin-top:4px;">Como eres una persona real verificada, te he desbloqueado mis fotos privadas sin coste.</div>
+            <div style="font-size:11px; margin-top:4px;">(Mensaje de demostración) Así se desbloquearía un álbum privado, sin coste.</div>
           </div>
         `;
         chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -1356,26 +1395,7 @@
     }
 
     
-    // --- CONTADOR DE VISITAS REALES Y ACTIVIDAD EN VIVO ---
-    function initVisitorCounter() {
-      let totalVisits = parseInt(localStorage.getItem("chispa_total_visits") || "14890", 10);
-      totalVisits += 1;
-      localStorage.setItem("chispa_total_visits", totalVisits.toString());
-      
-      const totalEl = document.getElementById("totalVisitsCounter");
-      if (totalEl) totalEl.textContent = totalVisits.toLocaleString("es-ES") + " visitas totales registradas";
 
-      let currentUsers = 1842;
-      const liveEl = document.getElementById("liveUserCounter");
-      
-      // Simular ligeras subidas orgánicas en directo
-      setInterval(() => {
-        const delta = Math.floor(Math.random() * 5) - 2; // -2 a +2
-        currentUsers = Math.max(1820, currentUsers + delta);
-        if (liveEl) liveEl.textContent = currentUsers.toLocaleString("es-ES") + " Personas Reales Conectadas";
-      }, 3500);
-    }
-    initVisitorCounter();
 
     
     function openAntiBotModal() { document.getElementById("antiBotModal").style.display = "flex"; }
@@ -1403,9 +1423,9 @@
     // Old visitors replaced
     
     const profileVisitors = [
-      { clue: "Una persona de Castro Urdiales ha pasado 2 minutos leyendo tu biografía y tus gustos por el mar.", time: "Hace 14 min", dist: "A 1,2 km", name: "Lucía, 29", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" },
-      { clue: "Alguien ha abierto tu foto del puerto y le ha llamado la atención tu estilo.", time: "Hace 40 min", dist: "A 2,5 km", name: "Elena, 32", photo: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80" },
-      { clue: "Una visitante ha vuelto a mirar tu perfil por segunda vez hoy.", time: "Hace 2 horas", dist: "A 3 km", name: "Paula, 30", photo: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=300&q=80" }
+      { clue: "Una persona de Castro Urdiales ha pasado 2 minutos leyendo tu biografía y tus gustos por el mar.", time: "Hace 14 min", dist: "A 1,2 km", name: "Lucía, 29", photo: "avatares/perfil-09.svg" },
+      { clue: "Alguien ha abierto tu foto del puerto y le ha llamado la atención tu estilo.", time: "Hace 40 min", dist: "A 2,5 km", name: "Elena, 32", photo: "avatares/perfil-05.svg" },
+      { clue: "Una visitante ha vuelto a mirar tu perfil por segunda vez hoy.", time: "Hace 2 horas", dist: "A 3 km", name: "Paula, 30", photo: "avatares/perfil-07.svg" }
     ];
 
     function renderProfileVisitors() {
@@ -1433,11 +1453,11 @@
     }
 
     const oldV = [
-      { name: "Lucía, 29", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80", time: "Hace 12 min", loc: "Castro Urdiales · Arquitecta" },
-      { name: "Clara, 28", photo: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=300&q=80", time: "Hace 35 min", loc: "Bilbao · Música indie" },
-      { name: "Elena, 32", photo: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80", time: "Hace 1 hora", loc: "Castro Urdiales · Fotógrafa" },
-      { name: "Nerea, 31", photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80", time: "Hace 2 horas", loc: "Laredo · Ilustradora" },
-      { name: "Sofía, 31", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80", time: "Hace 3 horas", loc: "Castro Urdiales · Instructora vela" }
+      { name: "Lucía, 29", photo: "avatares/perfil-09.svg", time: "Hace 12 min", loc: "Castro Urdiales · Arquitecta" },
+      { name: "Clara, 28", photo: "avatares/perfil-01.svg", time: "Hace 35 min", loc: "Bilbao · Música indie" },
+      { name: "Elena, 32", photo: "avatares/perfil-05.svg", time: "Hace 1 hora", loc: "Castro Urdiales · Fotógrafa" },
+      { name: "Nerea, 31", photo: "avatares/perfil-10.svg", time: "Hace 2 horas", loc: "Laredo · Ilustradora" },
+      { name: "Sofía, 31", photo: "avatares/perfil-02.svg", time: "Hace 3 horas", loc: "Castro Urdiales · Instructora vela" }
     ];
 
     function renderProfileVisitors() {
@@ -1466,7 +1486,7 @@
 
     renderCard();
         closeRegisterModal();
-        showToast(`✔️ ¡Perfil real de ${name} publicado gratis!`);
+        showToast(`✔️ Perfil de prueba de ${name} guardado solo en este navegador`);
       };
 
       if (fileInput.files && fileInput.files[0]) {
@@ -1474,7 +1494,7 @@
         reader.onload = (e) => saveAndShow(e.target.result);
         reader.readAsDataURL(fileInput.files[0]);
       } else {
-        saveAndShow("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80");
+        saveAndShow("avatares/perfil-03.svg");
       }
     }
 
@@ -1503,10 +1523,10 @@
         
     // --- GESTIÓN DE CHATS ACTIVOS / PRESENTADOS ---
     const activeConversations = [
-      { name: "Lucía, 29", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80", lastMsg: "¡Hola! Qué bien poder hablar y mandarnos fotos gratis 😊" },
-      { name: "Elena, 32", photo: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80", lastMsg: "Me encanta la fotografía y las escapadas de fin de semana" },
-      { name: "Paula, 30", photo: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=300&q=80", lastMsg: "Te mandé un saludo por aquí, cuando quieras charlamos" },
-      { name: "Sofía, 31", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80", lastMsg: "La puesta de sol en Castro hoy ha sido increíble ⛵" }
+      { name: "Lucía, 29", photo: "avatares/perfil-09.svg", lastMsg: "¡Hola! Qué bien poder hablar y mandarnos fotos gratis 😊" },
+      { name: "Elena, 32", photo: "avatares/perfil-05.svg", lastMsg: "Me encanta la fotografía y las escapadas de fin de semana" },
+      { name: "Paula, 30", photo: "avatares/perfil-07.svg", lastMsg: "Te mandé un saludo por aquí, cuando quieras charlamos" },
+      { name: "Sofía, 31", photo: "avatares/perfil-02.svg", lastMsg: "La puesta de sol en Castro hoy ha sido increíble ⛵" }
     ];
 
     function renderChatsDrawer() {
@@ -1592,7 +1612,7 @@
           <img src="${p.photo}" alt="${p.name}" />
           <div class="chat-drawer-info">
             <strong>${p.name}</strong>
-            <span>${p.meta || p.bio || 'Verificada · En línea'}</span>
+            <span>${p.meta || p.bio || 'Perfil de ejemplo'}</span>
           </div>
           <button class="topbar-btn" style="background:#10b981; color:#042f2e; font-weight:800; border:none; padding:4px 10px;">Chatear</button>
         </div>
@@ -1617,7 +1637,7 @@
         chatMessages.innerHTML += `
           <div class="msg them" style="border:1px solid #10b981; background:rgba(16,185,129,0.1);">
             <div>🔓 <strong>¡Acceso Concedido!</strong></div>
-            <div style="font-size:11px; margin-top:4px;">Como eres una persona real verificada, te he desbloqueado mis fotos privadas sin coste.</div>
+            <div style="font-size:11px; margin-top:4px;">(Mensaje de demostración) Así se desbloquearía un álbum privado, sin coste.</div>
           </div>
         `;
         chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -1643,10 +1663,10 @@
       
     // --- GESTIÓN DE CHATS ACTIVOS / PRESENTADOS ---
     const activeConversations = [
-      { name: "Lucía, 29", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80", lastMsg: "¡Hola! Qué bien poder hablar y mandarnos fotos gratis 😊" },
-      { name: "Elena, 32", photo: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80", lastMsg: "Me encanta la fotografía y las escapadas de fin de semana" },
-      { name: "Paula, 30", photo: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=300&q=80", lastMsg: "Te mandé un saludo por aquí, cuando quieras charlamos" },
-      { name: "Sofía, 31", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80", lastMsg: "La puesta de sol en Castro hoy ha sido increíble ⛵" }
+      { name: "Lucía, 29", photo: "avatares/perfil-09.svg", lastMsg: "¡Hola! Qué bien poder hablar y mandarnos fotos gratis 😊" },
+      { name: "Elena, 32", photo: "avatares/perfil-05.svg", lastMsg: "Me encanta la fotografía y las escapadas de fin de semana" },
+      { name: "Paula, 30", photo: "avatares/perfil-07.svg", lastMsg: "Te mandé un saludo por aquí, cuando quieras charlamos" },
+      { name: "Sofía, 31", photo: "avatares/perfil-02.svg", lastMsg: "La puesta de sol en Castro hoy ha sido increíble ⛵" }
     ];
 
     function renderChatsDrawer() {
@@ -1732,7 +1752,7 @@
           <img src="${p.photo}" alt="${p.name}" />
           <div class="chat-drawer-info">
             <strong>${p.name}</strong>
-            <span>${p.meta || p.bio || 'Verificada · En línea'}</span>
+            <span>${p.meta || p.bio || 'Perfil de ejemplo'}</span>
           </div>
           <button class="topbar-btn" style="background:#10b981; color:#042f2e; font-weight:800; border:none; padding:4px 10px;">Chatear</button>
         </div>
@@ -1757,7 +1777,7 @@
         chatMessages.innerHTML += `
           <div class="msg them" style="border:1px solid #10b981; background:rgba(16,185,129,0.1);">
             <div>🔓 <strong>¡Acceso Concedido!</strong></div>
-            <div style="font-size:11px; margin-top:4px;">Como eres una persona real verificada, te he desbloqueado mis fotos privadas sin coste.</div>
+            <div style="font-size:11px; margin-top:4px;">(Mensaje de demostración) Así se desbloquearía un álbum privado, sin coste.</div>
           </div>
         `;
         chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -1810,10 +1830,10 @@
     
     // --- GESTIÓN DE CHATS ACTIVOS / PRESENTADOS ---
     const activeConversations = [
-      { name: "Lucía, 29", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80", lastMsg: "¡Hola! Qué bien poder hablar y mandarnos fotos gratis 😊" },
-      { name: "Elena, 32", photo: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80", lastMsg: "Me encanta la fotografía y las escapadas de fin de semana" },
-      { name: "Paula, 30", photo: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=300&q=80", lastMsg: "Te mandé un saludo por aquí, cuando quieras charlamos" },
-      { name: "Sofía, 31", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80", lastMsg: "La puesta de sol en Castro hoy ha sido increíble ⛵" }
+      { name: "Lucía, 29", photo: "avatares/perfil-09.svg", lastMsg: "¡Hola! Qué bien poder hablar y mandarnos fotos gratis 😊" },
+      { name: "Elena, 32", photo: "avatares/perfil-05.svg", lastMsg: "Me encanta la fotografía y las escapadas de fin de semana" },
+      { name: "Paula, 30", photo: "avatares/perfil-07.svg", lastMsg: "Te mandé un saludo por aquí, cuando quieras charlamos" },
+      { name: "Sofía, 31", photo: "avatares/perfil-02.svg", lastMsg: "La puesta de sol en Castro hoy ha sido increíble ⛵" }
     ];
 
     function renderChatsDrawer() {
@@ -1899,7 +1919,7 @@
           <img src="${p.photo}" alt="${p.name}" />
           <div class="chat-drawer-info">
             <strong>${p.name}</strong>
-            <span>${p.meta || p.bio || 'Verificada · En línea'}</span>
+            <span>${p.meta || p.bio || 'Perfil de ejemplo'}</span>
           </div>
           <button class="topbar-btn" style="background:#10b981; color:#042f2e; font-weight:800; border:none; padding:4px 10px;">Chatear</button>
         </div>
@@ -1924,7 +1944,7 @@
         chatMessages.innerHTML += `
           <div class="msg them" style="border:1px solid #10b981; background:rgba(16,185,129,0.1);">
             <div>🔓 <strong>¡Acceso Concedido!</strong></div>
-            <div style="font-size:11px; margin-top:4px;">Como eres una persona real verificada, te he desbloqueado mis fotos privadas sin coste.</div>
+            <div style="font-size:11px; margin-top:4px;">(Mensaje de demostración) Así se desbloquearía un álbum privado, sin coste.</div>
           </div>
         `;
         chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -1967,11 +1987,11 @@
       </div>
 
       <div style="display:flex; gap:16px; align-items:center; margin-bottom:14px; background:rgba(255,255,255,0.03); padding:12px; border-radius:16px;">
-        <img id="myAvatarImg" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--emerald);" />
+        <img id="myAvatarImg" src="avatares/perfil-04.svg" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--emerald);" />
         <div>
           <h3 style="font-size:18px; font-weight:800;" id="myProfileName">Ismael González Martín, 50</h3>
           <p style="font-size:12px; color:#6ee7b7; font-weight:600;">📍 Castro Urdiales · Fundador de Chispa Real</p>
-          <span style="font-size:11px; background:rgba(16,185,129,0.15); color:#6ee7b7; padding:2px 8px; border-radius:999px; font-weight:700;">✔️ Perfil Verificado de Verdad</span>
+          <span style="font-size:11px; background:rgba(16,185,129,0.15); color:#6ee7b7; padding:2px 8px; border-radius:999px; font-weight:700;">🎭 Perfil de demostración de Verdad</span>
         </div>
       </div>
 
@@ -1983,8 +2003,8 @@
       <div>
         <label style="font-size:12px; font-weight:700; color:#cbd5e1;">📸 Tu Book de Fotos</label>
         <div class="photo-book-grid" id="myPhotoBookGrid">
-          <div class="photo-book-item" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80');"></div>
-          <div class="photo-book-item" style="background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80');"></div>
+          <div class="photo-book-item" style="background-image:url('avatares/perfil-04.svg');"></div>
+          <div class="photo-book-item" style="background-image:url('avatares/perfil-03.svg');"></div>
           <label class="photo-book-item add">
             <span style="font-size:22px;">➕</span>
             <span>Añadir foto al book</span>
@@ -2027,7 +2047,7 @@
         <button onclick="closeMapModal()" style="background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer;">✕</button>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
-        Personas reales verificadas cerca de ti en este momento. Sin trampa ni cartón:
+        Así se vería el mapa de cercanía. Los perfiles son de ejemplo:
       </p>
       
       <!-- Visualización interactiva tipo Radar / Mapa -->
@@ -2044,18 +2064,18 @@
         </div>
 
         <!-- Personas en el mapa -->
-        <div onclick="openFreeChat('Lucía, 29', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'); closeMapModal();" style="position:absolute; top:35px; left:120px; cursor:pointer; text-align:center;">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" style="width:36px; height:36px; border-radius:50%; border:2px solid #ff2e63;" />
+        <div onclick="openFreeChat('Lucía, 29', 'avatares/perfil-09.svg'); closeMapModal();" style="position:absolute; top:35px; left:120px; cursor:pointer; text-align:center;">
+          <img src="avatares/perfil-09.svg" style="width:36px; height:36px; border-radius:50%; border:2px solid #ff2e63;" />
           <div style="font-size:10px; color:#fff; font-weight:700;">Lucía (1,2 km)</div>
         </div>
 
-        <div onclick="openFreeChat('Elena, 32', 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80'); closeMapModal();" style="position:absolute; bottom:40px; right:110px; cursor:pointer; text-align:center;">
-          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80" style="width:36px; height:36px; border-radius:50%; border:2px solid #ff2e63;" />
+        <div onclick="openFreeChat('Elena, 32', 'avatares/perfil-05.svg'); closeMapModal();" style="position:absolute; bottom:40px; right:110px; cursor:pointer; text-align:center;">
+          <img src="avatares/perfil-05.svg" style="width:36px; height:36px; border-radius:50%; border:2px solid #ff2e63;" />
           <div style="font-size:10px; color:#fff; font-weight:700;">Elena (2,8 km)</div>
         </div>
 
-        <div onclick="openFreeChat('Paula, 30', 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=300&q=80'); closeMapModal();" style="position:absolute; top:55px; right:130px; cursor:pointer; text-align:center;">
-          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=100&q=80" style="width:36px; height:36px; border-radius:50%; border:2px solid #ff2e63;" />
+        <div onclick="openFreeChat('Paula, 30', 'avatares/perfil-07.svg'); closeMapModal();" style="position:absolute; top:55px; right:130px; cursor:pointer; text-align:center;">
+          <img src="avatares/perfil-07.svg" style="width:36px; height:36px; border-radius:50%; border:2px solid #ff2e63;" />
           <div style="font-size:10px; color:#fff; font-weight:700;">Paula (3,5 km)</div>
         </div>
       </div>
@@ -2079,17 +2099,17 @@
       </p>
 
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <div class="chat-drawer-item" style="border:1px solid rgba(16,185,129,0.3); background:rgba(16,185,129,0.06);" onclick="openFreeChat('Lucía, 29', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'); closeNotificationsModal();">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" />
+        <div class="chat-drawer-item" style="border:1px solid rgba(16,185,129,0.3); background:rgba(16,185,129,0.06);" onclick="openFreeChat('Lucía, 29', 'avatares/perfil-09.svg'); closeNotificationsModal();">
+          <img src="avatares/perfil-09.svg" />
           <div class="chat-drawer-info">
             <strong>💚 ¡A Lucía le gustas!</strong>
-            <span>Ha visto tu perfil y quiere charlar. Código verificado: #REAL-7712</span>
+            <span>Ha visto tu perfil y quiere charlar. (perfil de ejemplo)</span>
           </div>
           <span style="font-size:11px; color:#10b981; font-weight:800;">Chatear</span>
         </div>
 
-        <div class="chat-drawer-item" style="border:1px solid rgba(16,185,129,0.3); background:rgba(16,185,129,0.06);" onclick="openFreeChat('Sofía, 31', 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80'); closeNotificationsModal();">
-          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80" />
+        <div class="chat-drawer-item" style="border:1px solid rgba(16,185,129,0.3); background:rgba(16,185,129,0.06);" onclick="openFreeChat('Sofía, 31', 'avatares/perfil-02.svg'); closeNotificationsModal();">
+          <img src="avatares/perfil-02.svg" />
           <div class="chat-drawer-info">
             <strong>💚 ¡A Sofía le gustas!</strong>
             <span>Le ha encantado tu foto en el puerto de Castro.</span>
@@ -2113,32 +2133,32 @@
   <div class="modal-backdrop" id="antiBotModal">
     <div class="modal-card" style="max-width:520px; border-color:#38bdf8;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 style="font-size:18px; font-weight:800; color:#38bdf8;">🛡️ Escudo de Seguridad Anti-Bots y Personas Reales</h2>
+        <h2 style="font-size:18px; font-weight:800; color:#38bdf8;">🛡️ Escudo anti-bots: cómo queremos que funcione</h2>
         <button onclick="closeAntiBotModal()" style="background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer;">✕</button>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
-        Protegemos a <strong>todas las personas por igual (hombres y mujeres)</strong>. Cero tolerancia a bots, granjas de spam o perfiles automatizados.
+        Esto todavía <strong>no está construido</strong>. Es el diseño de la protección que tendrá Chispa Real cuando abra, igual para todas las personas.
       </p>
 
       <div style="display:flex; flex-direction:column; gap:10px;">
         <div style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:12px;">
-          <strong style="font-size:13px; color:#bae6fd;">1. Análisis Biométrico de Persona Real</strong>
-          <p style="font-size:11px; color:#cbd5e1; margin-top:3px;">Verificación obligatoria mediante foto en vivo tomada con la cámara. Los perfiles sospechosos son bloqueados antes de aparecer en el radar.</p>
+          <strong style="font-size:13px; color:#bae6fd;">1. Comprobación de persona real</strong>
+          <p style="font-size:11px; color:#cbd5e1; margin-top:3px;">Foto en vivo con la cámara al darse de alta, para que los perfiles sospechosos no lleguen a aparecer.</p>
         </div>
 
         <div style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:12px;">
           <strong style="font-size:13px; color:#bae6fd;">2. Detección Heurística de Scripts y Automatismos</strong>
-          <p style="font-size:11px; color:#cbd5e1; margin-top:3px;">Monitoreo de velocidad de pulsaciones, patrones de ratón y tiempos de respuesta. Si una máquina intenta enviar mensajes masivos, es expulsada al instante.</p>
+          <p style="font-size:11px; color:#cbd5e1; margin-top:3px;">Detección de envíos masivos y comportamientos automáticos, con expulsión de las cuentas que los hagan.</p>
         </div>
 
         <div style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:12px;">
           <strong style="font-size:13px; color:#bae6fd;">3. Privacidad y Control Mutuo en Fotos</strong>
-          <p style="font-size:11px; color:#cbd5e1; margin-top:3px;">Tanto hombres como mujeres deciden libremente a quién conceder acceso a su álbum privado. Nadie puede ver una foto sin permiso mutuo previo.</p>
+          <p style="font-size:11px; color:#cbd5e1; margin-top:3px;">Cada persona decidirá a quién da acceso a su álbum privado. Nadie verá una foto sin permiso mutuo.</p>
         </div>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
-        <span style="font-size:11px; color:#38bdf8; font-weight:700;">🟢 Estado del Escudo: 0 bots detectados / 100% Blindado</span>
+        <span style="font-size:11px; color:#38bdf8; font-weight:700;">🛠️ Estado: en diseño, aún sin activar</span>
         <button class="register-cta-btn" style="background:#0284c7;" onclick="closeAntiBotModal()">Entendido</button>
       </div>
     </div>
@@ -2161,7 +2181,7 @@
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
-        <span style="font-size:11px; color:#fde047; font-weight:700;">🔥 Tu perfil tiene un 88% más de visitas que la media</span>
+        <span style="font-size:11px; color:#fde047; font-weight:700;">👀 Así se vería quién ha visitado tu perfil</span>
         <button class="register-cta-btn" style="background:#ca8a04;" onclick="closeProfileVisitorsModal()">Cerrar</button>
       </div>
     </div>
@@ -2208,7 +2228,7 @@
         <div style="background:rgba(255,255,255,0.04); padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center;">
           <div>
             <strong style="font-size:13px; color:#6ee7b7; display:block;">🛡️ Escudo Anti-Falsos Activo</strong>
-            <span style="font-size:11px; color:#94a3b8;">Bloquear perfiles sin foto real verificada</span>
+            <span style="font-size:11px; color:#94a3b8;">Bloquear perfiles sin foto comprobada (previsto)</span>
           </div>
           <input type="checkbox" checked disabled style="width:20px; height:20px; accent-color:#10b981;">
         </div>
@@ -2228,7 +2248,7 @@
         <button onclick="closeSuggestionsModal()" style="background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer;">✕</button>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
-        Chispa Real crece con la comunidad. Cuéntanos qué función te gustaría añadir o qué podemos mejorar:
+        Apunta aquí tus ideas mientras pruebas. En esta demostración se guardan solo en tu navegador y no nos llegan:
       </p>
 
       <form onsubmit="enviarSugerencia(event)" style="display:flex; flex-direction:column; gap:12px;">
@@ -2255,58 +2275,6 @@
     </div>
   </div>
 
-  <!-- MODAL 3: ANALÍTICA PRIVADA PARA NOSOTROS -->
-  <div class="modal-backdrop" id="privateAnalyticsModal">
-    <div class="modal-card" style="max-width:560px; border-color:#10b981;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 style="font-size:18px; font-weight:800; color:#34d399;">📊 Panel Privado de Analítica y Audiencia</h2>
-        <button onclick="closePrivateAnalyticsModal()" style="background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer;">✕</button>
-      </div>
-      <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
-        Datos internos de rendimiento y visitas para planificar el crecimiento de Chispa Real:
-      </p>
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
-        <div style="background:rgba(16,185,129,0.08); padding:12px; border-radius:12px; border:1px solid rgba(16,185,129,0.2);">
-          <span style="font-size:11px; color:#94a3b8;">Visitas Acumuladas</span>
-          <strong style="font-size:22px; color:#34d399; display:block; font-weight:900;">14.920</strong>
-          <span style="font-size:10px; color:#6ee7b7;">+18% esta semana</span>
-        </div>
-        <div style="background:rgba(56,189,248,0.08); padding:12px; border-radius:12px; border:1px solid rgba(56,189,248,0.2);">
-          <span style="font-size:11px; color:#94a3b8;">Usuarios Activos Hoy</span>
-          <strong style="font-size:22px; color:#38bdf8; display:block; font-weight:900;">1.842</strong>
-          <span style="font-size:10px; color:#7dd3fc;">En toda España</span>
-        </div>
-        <div style="background:rgba(234,179,8,0.08); padding:12px; border-radius:12px; border:1px solid rgba(234,179,8,0.2);">
-          <span style="font-size:11px; color:#94a3b8;">Respuestas en Chat</span>
-          <strong style="font-size:22px; color:#fde047; display:block; font-weight:900;">84%</strong>
-          <span style="font-size:10px; color:#fef08a;">Alta retención de parejas</span>
-        </div>
-        <div style="background:rgba(236,72,153,0.08); padding:12px; border-radius:12px; border:1px solid rgba(236,72,153,0.2);">
-          <span style="font-size:11px; color:#94a3b8;">Tráfico Móvil</span>
-          <strong style="font-size:22px; color:#f472b6; display:block; font-weight:900;">78%</strong>
-          <span style="font-size:10px; color:#fbcfe8;">iOS y Android</span>
-        </div>
-      </div>
-
-      <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
-        <strong style="font-size:12px; color:#fff; display:block; margin-bottom:8px;">📍 Ciudades con mayor afluencia de visitas:</strong>
-        <div style="font-size:12px; color:#cbd5e1; display:flex; flex-direction:column; gap:6px;">
-          <div style="display:flex; justify-content:space-between;"><span>1. Castro Urdiales y Cantabria Oriental</span><strong style="color:#34d399;">34%</strong></div>
-          <div style="display:flex; justify-content:space-between;"><span>2. Gran Bilbao y Bizkaia</span><strong style="color:#34d399;">28%</strong></div>
-          <div style="display:flex; justify-content:space-between;"><span>3. Santander y Torrelavega</span><strong style="color:#34d399;">16%</strong></div>
-          <div style="display:flex; justify-content:space-between;"><span>4. Madrid y Barcelona</span><strong style="color:#34d399;">14%</strong></div>
-          <div style="display:flex; justify-content:space-between;"><span>5. Otras zonas</span><strong style="color:#94a3b8;">8%</strong></div>
-        </div>
-      </div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
-        <span style="font-size:11px; color:#94a3b8;">🔒 Privacidad: solo visible desde este equipo</span>
-        <button class="register-cta-btn" style="background:#059669;" onclick="closePrivateAnalyticsModal()">Cerrar Panel</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     function openSettingsModal() { document.getElementById("settingsModal").style.display = "flex"; }
     function closeSettingsModal() { document.getElementById("settingsModal").style.display = "none"; }
@@ -2324,11 +2292,75 @@
       localStorage.setItem("chispa_sugerencias", JSON.stringify(sugs));
       document.getElementById("sugText").value = "";
       closeSuggestionsModal();
-      showToast("💡 ¡Muchas gracias! Tu sugerencia ha quedado guardada.");
+      showToast("💡 Guardada en este navegador (aún no nos llega).");
     }
 
-    function openPrivateAnalyticsModal() { document.getElementById("privateAnalyticsModal").style.display = "flex"; }
-    function closePrivateAnalyticsModal() { document.getElementById("privateAnalyticsModal").style.display = "none"; }
+  </script>
+
+  <footer class="honest-footer">
+    <section class="honest-card" id="lista-espera">
+      <h2>🔔 Avísame cuando abra</h2>
+      <p>Chispa Real aún no está en marcha. Déjanos tu correo y te escribiremos una sola vez, el día que abra.</p>
+      <form id="waitlistForm" hidden>
+        <label for="waitlistEmail" style="display:block; margin-top:10px; font-weight:700;">Tu correo</label>
+        <input type="email" id="waitlistEmail" name="email" required autocomplete="email" placeholder="tu@correo.com" />
+        <button type="submit">Apuntarme a la lista</button>
+        <small>Solo usaremos tu correo para avisarte de la apertura. Puedes pedir que lo borremos cuando quieras.</small>
+      </form>
+      <p id="waitlistClosed"><strong>La lista de espera se abrirá muy pronto.</strong></p>
+      <p id="waitlistMsg" role="status" style="margin-top:10px; font-weight:700;"></p>
+    </section>
+
+    <section class="honest-card">
+      <h2>🧪 Qué es real y qué no</h2>
+      <ul>
+        <li>Los perfiles, mensajes y visitas son de ejemplo.</li>
+        <li>Lo que escribes o subes se queda en tu navegador.</li>
+        <li>La verificación y el escudo anti-bots están diseñados, no construidos.</li>
+        <li>La idea sí es firme: hablar y mandar fotos sin pagar.</li>
+      </ul>
+    </section>
+
+    <section class="honest-card">
+      <h2>✨ Del mismo equipo</h2>
+      <p><strong>AlmaClara</strong>: compañera con IA para ordenar emociones y poner límites sanos. <em>Próximamente.</em></p>
+      <p style="margin-top:8px;"><strong>CineAmor</strong>: vuestra historia convertida en una película animada de regalo. <em>Próximamente.</em></p>
+    </section>
+  </footer>
+
+  <script>
+    // Lista de espera. Pega aquí la dirección del formulario (Formspree, Tally…)
+    // que reciba los correos. Mientras esté vacía, el formulario no se muestra:
+    // no pedimos un correo que no vamos a poder guardar.
+    const WAITLIST_ENDPOINT = "";
+
+    (function () {
+      const form = document.getElementById("waitlistForm");
+      const msg = document.getElementById("waitlistMsg");
+      if (!WAITLIST_ENDPOINT) return;
+      form.hidden = false;
+      document.getElementById("waitlistClosed").hidden = true;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const button = form.querySelector("button");
+        button.disabled = true;
+        msg.textContent = "";
+        try {
+          const res = await fetch(WAITLIST_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ email: document.getElementById("waitlistEmail").value }),
+          });
+          if (!res.ok) throw new Error(String(res.status));
+          form.hidden = true;
+          msg.textContent = "✔️ Apuntado. Te escribiremos el día que abra.";
+        } catch {
+          msg.textContent = "No se ha podido apuntar tu correo. Inténtalo de nuevo en un momento.";
+          button.disabled = false;
+        }
+      });
+    })();
   </script>
 
 </body>
