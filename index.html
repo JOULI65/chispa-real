@@ -852,6 +852,8 @@
       background: #ff2e63; color: #fff; font-weight: 800; font-size: 14px; cursor: pointer;
     }
     .honest-card small { display: block; margin-top: 8px; color: #94a3b8; font-size: 11px; }
+    .honest-card a { color: #ff8fa8; text-decoration: underline; text-underline-offset: 3px; }
+    .honest-card a:hover, .honest-card a:focus-visible { color: #fff; }
   </style>
 
 </head>
@@ -1268,223 +1270,8 @@
         profiles.unshift(newP);
         try { localStorage.setItem("chispa_real_profiles_v2", JSON.stringify(profiles)); } catch(e) {}
         currentIndex = 0;
-        
-    // --- GESTIÓN DE CHATS ACTIVOS / PRESENTADOS ---
-    const activeConversations = [
-      { name: "Lucía, 29", photo: "avatares/perfil-09.svg", lastMsg: "¡Hola! Qué bien poder hablar y mandarnos fotos gratis 😊" },
-      { name: "Elena, 32", photo: "avatares/perfil-05.svg", lastMsg: "Me encanta la fotografía y las escapadas de fin de semana" },
-      { name: "Paula, 30", photo: "avatares/perfil-07.svg", lastMsg: "Te mandé un saludo por aquí, cuando quieras charlamos" },
-      { name: "Sofía, 31", photo: "avatares/perfil-02.svg", lastMsg: "La puesta de sol en Castro hoy ha sido increíble ⛵" }
-    ];
 
-    function renderChatsDrawer() {
-      const container = document.getElementById("chatsDrawerList");
-      if (!container) return;
-      container.innerHTML = activeConversations.map(c => `
-        <div class="chat-drawer-item" onclick="openFreeChat('${c.name}', '${c.photo}'); toggleChatsDrawer();">
-          <img src="${c.photo}" alt="${c.name}" />
-          <div class="chat-drawer-info">
-            <strong>${c.name}</strong>
-            <span>${c.lastMsg}</span>
-          </div>
-          <span style="font-size:11px; color:#10b981; font-weight:700;">Hablar</span>
-        </div>
-      `).join("");
-      const countBadge = document.getElementById("chatDrawerCount");
-      if (countBadge) countBadge.textContent = activeConversations.length;
-    }
-
-    function toggleChatsDrawer() {
-      const d = document.getElementById("chatsDrawer");
-      if (!d) return;
-      if (d.style.display === "flex") {
-        d.style.display = "none";
-      } else {
-        renderChatsDrawer();
-        d.style.display = "flex";
-      }
-    }
-
-    // --- MI PERFIL (ISMAEL GONZÁLEZ MARTÍN) ---
-    function openMyProfileModal() {
-      document.getElementById("myProfileModal").style.display = "flex";
-    }
-
-    function closeMyProfileModal() {
-      document.getElementById("myProfileModal").style.display = "none";
-    }
-
-    function saveMyProfileChanges() {
-      const bio = document.getElementById("myProfileBio").value;
-      localStorage.setItem("chispa_ismael_bio", bio);
-      closeMyProfileModal();
-      showToast("✔️ ¡Perfil de Ismael González Martín actualizado!");
-    }
-
-    function addPhotoToMyBook(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const grid = document.getElementById("myPhotoBookGrid");
-        const newDiv = document.createElement("div");
-        newDiv.className = "photo-book-item";
-        newDiv.style.backgroundImage = `url('${e.target.result}')`;
-        grid.insertBefore(newDiv, grid.lastElementChild);
-        document.getElementById("myAvatarImg").src = e.target.result;
-        showToast("📸 ¡Nueva foto añadida a tu book!");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // --- BUSCAR PERSONA EN CONCRETO ---
-    function openSearchModal() {
-      document.getElementById("searchPersonModal").style.display = "flex";
-      filterPersonsList("");
-      document.getElementById("searchPersonInput").focus();
-    }
-
-    function closeSearchModal() {
-      document.getElementById("searchPersonModal").style.display = "none";
-    }
-
-    function filterPersonsList(query) {
-      const all = [...profiles, ...incomingLikes.map(l => ({ name: l.name, meta: l.dist, photo: l.photo, bio: l.bio }))];
-      const q = query.toLowerCase().trim();
-      const filtered = q ? all.filter(p => p.name.toLowerCase().includes(q) || (p.bio && p.bio.toLowerCase().includes(q))) : all;
-      
-      const list = document.getElementById("searchPersonsResultList");
-      if (!list) return;
-      list.innerHTML = filtered.map(p => `
-        <div class="chat-drawer-item" onclick="openFreeChat('${p.name}', '${p.photo}'); closeSearchModal();">
-          <img src="${p.photo}" alt="${p.name}" />
-          <div class="chat-drawer-info">
-            <strong>${p.name}</strong>
-            <span>${p.meta || p.bio || 'Perfil de ejemplo'}</span>
-          </div>
-          <button class="topbar-btn" style="background:#10b981; color:#042f2e; font-weight:800; border:none; padding:4px 10px;">Chatear</button>
-        </div>
-      `).join("");
-    }
-
-    // Inicializar cajón
-    renderChatsDrawer();
-
-    
-    function openMapModal() { document.getElementById("mapModal").style.display = "flex"; }
-    function closeMapModal() { document.getElementById("mapModal").style.display = "none"; }
-    function openNotificationsModal() { document.getElementById("notifModal").style.display = "flex"; }
-    function closeNotificationsModal() { document.getElementById("notifModal").style.display = "none"; }
-
-    
-    function requestPrivateAccess() {
-      const chatMessages = document.getElementById("chatMessages");
-      chatMessages.innerHTML += `<div class="msg me">🔑 He solicitado ver tu Álbum Privado protegido.</div>`;
-      showToast("🔒 Solicitud de acceso enviada");
-      setTimeout(() => {
-        chatMessages.innerHTML += `
-          <div class="msg them" style="border:1px solid #10b981; background:rgba(16,185,129,0.1);">
-            <div>🔓 <strong>¡Acceso Concedido!</strong></div>
-            <div style="font-size:11px; margin-top:4px;">(Mensaje de demostración) Así se desbloquearía un álbum privado, sin coste.</div>
-          </div>
-        `;
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-        showToast("🔓 ¡Álbum privado desbloqueado!");
-      }, 1200);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    
-
-
-    
-    function openAntiBotModal() { document.getElementById("antiBotModal").style.display = "flex"; }
-    function closeAntiBotModal() { document.getElementById("antiBotModal").style.display = "none"; }
-
-    
-    function toggleOledMode() {
-      const isOled = document.body.classList.toggle("pure-oled");
-      const btn = document.getElementById("darkModeBtn");
-      if (isOled) {
-        document.body.style.background = "#000000";
-        btn.innerHTML = "✨ Modo Oscuro Puro (Activo)";
-        btn.style.borderColor = "#10b981";
-        btn.style.color = "#6ee7b7";
-        showToast("🌙 Modo Oscuro OLED activado (Negro Puro)");
-      } else {
-        document.body.style.background = "#06070a";
-        btn.innerHTML = "🌙 Modo Oscuro OLED";
-        btn.style.borderColor = "#a855f7";
-        btn.style.color = "#d8b4fe";
-      }
-    }
-
-    
-    // Old visitors replaced
-    
-    const profileVisitors = [
-      { clue: "Una persona de Castro Urdiales ha pasado 2 minutos leyendo tu biografía y tus gustos por el mar.", time: "Hace 14 min", dist: "A 1,2 km", name: "Lucía, 29", photo: "avatares/perfil-09.svg" },
-      { clue: "Alguien ha abierto tu foto del puerto y le ha llamado la atención tu estilo.", time: "Hace 40 min", dist: "A 2,5 km", name: "Elena, 32", photo: "avatares/perfil-05.svg" },
-      { clue: "Una visitante ha vuelto a mirar tu perfil por segunda vez hoy.", time: "Hace 2 horas", dist: "A 3 km", name: "Paula, 30", photo: "avatares/perfil-07.svg" }
-    ];
-
-    function renderProfileVisitors() {
-      const container = document.getElementById("visitorsListContainer");
-      if (!container) return;
-      container.innerHTML = profileVisitors.map((v, i) => `
-        <div class="chat-drawer-item" style="border:1px dashed rgba(234,179,8,0.4); background:rgba(234,179,8,0.06); padding:12px;">
-          <div style="width:44px; height:44px; border-radius:50%; background:radial-gradient(circle, #ca8a04 0%, #1e293b 100%); display:flex; align-items:center; justify-content:center; font-size:20px; border:2px solid #eab308;">
-            🕵️
-          </div>
-          <div class="chat-drawer-info">
-            <strong style="color:#fde047; font-size:12px;">Pista Secreta #${i+1} · ${v.dist}</strong>
-            <span style="color:#e2e8f0; font-size:11px; white-space:normal;">${v.clue}</span>
-            <span style="font-size:10px; color:#94a3b8; margin-top:2px;">Detectado: ${v.time}</span>
-          </div>
-          <button class="topbar-btn" style="background:#eab308; color:#000; font-weight:900; border:none; padding:6px 12px; font-size:11px;" onclick="revealVisitor('${v.name}', '${v.photo}')">Desvelar 🔍</button>
-        </div>
-      `).join("");
-    }
-
-    function revealVisitor(name, photo) {
-      openFreeChat(name, photo);
-      closeProfileVisitorsModal();
-      showToast(`✨ ¡Misterio resuelto! La persona que te miraba era ${name}`);
-    }
-
-    const oldV = [
-      { name: "Lucía, 29", photo: "avatares/perfil-09.svg", time: "Hace 12 min", loc: "Castro Urdiales · Arquitecta" },
-      { name: "Clara, 28", photo: "avatares/perfil-01.svg", time: "Hace 35 min", loc: "Bilbao · Música indie" },
-      { name: "Elena, 32", photo: "avatares/perfil-05.svg", time: "Hace 1 hora", loc: "Castro Urdiales · Fotógrafa" },
-      { name: "Nerea, 31", photo: "avatares/perfil-10.svg", time: "Hace 2 horas", loc: "Laredo · Ilustradora" },
-      { name: "Sofía, 31", photo: "avatares/perfil-02.svg", time: "Hace 3 horas", loc: "Castro Urdiales · Instructora vela" }
-    ];
-
-    function renderProfileVisitors() {
-      const container = document.getElementById("visitorsListContainer");
-      if (!container) return;
-      container.innerHTML = profileVisitors.map(v => `
-        <div class="chat-drawer-item" style="border:1px solid rgba(234,179,8,0.25); background:rgba(234,179,8,0.05);" onclick="openFreeChat('${v.name}', '${v.photo}'); closeProfileVisitorsModal();">
-          <img src="${v.photo}" alt="${v.name}" style="border-color:#eab308;" />
-          <div class="chat-drawer-info">
-            <strong style="color:#fff;">${v.name}</strong>
-            <span>📍 ${v.loc} · <em style="color:#fde047;">${v.time}</em></span>
-          </div>
-          <button class="topbar-btn" style="background:#eab308; color:#000; font-weight:900; border:none; padding:5px 12px;">Saludar 👋</button>
-        </div>
-      `).join("");
-    }
-
-    function openProfileVisitorsModal() {
-      renderProfileVisitors();
-      document.getElementById("profileVisitorsModal").style.display = "flex";
-    }
-
-    function closeProfileVisitorsModal() {
-      document.getElementById("profileVisitorsModal").style.display = "none";
-    }
-
-    renderCard();
+        renderCard();
         closeRegisterModal();
         showToast(`✔️ Perfil de prueba de ${name} guardado solo en este navegador`);
       };
@@ -1520,137 +1307,8 @@
         stampNope.style.opacity = "0";
         visual.style.transform = "none";
         currentIndex = (currentIndex + 1) % profiles.length;
-        
-    // --- GESTIÓN DE CHATS ACTIVOS / PRESENTADOS ---
-    const activeConversations = [
-      { name: "Lucía, 29", photo: "avatares/perfil-09.svg", lastMsg: "¡Hola! Qué bien poder hablar y mandarnos fotos gratis 😊" },
-      { name: "Elena, 32", photo: "avatares/perfil-05.svg", lastMsg: "Me encanta la fotografía y las escapadas de fin de semana" },
-      { name: "Paula, 30", photo: "avatares/perfil-07.svg", lastMsg: "Te mandé un saludo por aquí, cuando quieras charlamos" },
-      { name: "Sofía, 31", photo: "avatares/perfil-02.svg", lastMsg: "La puesta de sol en Castro hoy ha sido increíble ⛵" }
-    ];
 
-    function renderChatsDrawer() {
-      const container = document.getElementById("chatsDrawerList");
-      if (!container) return;
-      container.innerHTML = activeConversations.map(c => `
-        <div class="chat-drawer-item" onclick="openFreeChat('${c.name}', '${c.photo}'); toggleChatsDrawer();">
-          <img src="${c.photo}" alt="${c.name}" />
-          <div class="chat-drawer-info">
-            <strong>${c.name}</strong>
-            <span>${c.lastMsg}</span>
-          </div>
-          <span style="font-size:11px; color:#10b981; font-weight:700;">Hablar</span>
-        </div>
-      `).join("");
-      const countBadge = document.getElementById("chatDrawerCount");
-      if (countBadge) countBadge.textContent = activeConversations.length;
-    }
-
-    function toggleChatsDrawer() {
-      const d = document.getElementById("chatsDrawer");
-      if (!d) return;
-      if (d.style.display === "flex") {
-        d.style.display = "none";
-      } else {
-        renderChatsDrawer();
-        d.style.display = "flex";
-      }
-    }
-
-    // --- MI PERFIL (ISMAEL GONZÁLEZ MARTÍN) ---
-    function openMyProfileModal() {
-      document.getElementById("myProfileModal").style.display = "flex";
-    }
-
-    function closeMyProfileModal() {
-      document.getElementById("myProfileModal").style.display = "none";
-    }
-
-    function saveMyProfileChanges() {
-      const bio = document.getElementById("myProfileBio").value;
-      localStorage.setItem("chispa_ismael_bio", bio);
-      closeMyProfileModal();
-      showToast("✔️ ¡Perfil de Ismael González Martín actualizado!");
-    }
-
-    function addPhotoToMyBook(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const grid = document.getElementById("myPhotoBookGrid");
-        const newDiv = document.createElement("div");
-        newDiv.className = "photo-book-item";
-        newDiv.style.backgroundImage = `url('${e.target.result}')`;
-        grid.insertBefore(newDiv, grid.lastElementChild);
-        document.getElementById("myAvatarImg").src = e.target.result;
-        showToast("📸 ¡Nueva foto añadida a tu book!");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // --- BUSCAR PERSONA EN CONCRETO ---
-    function openSearchModal() {
-      document.getElementById("searchPersonModal").style.display = "flex";
-      filterPersonsList("");
-      document.getElementById("searchPersonInput").focus();
-    }
-
-    function closeSearchModal() {
-      document.getElementById("searchPersonModal").style.display = "none";
-    }
-
-    function filterPersonsList(query) {
-      const all = [...profiles, ...incomingLikes.map(l => ({ name: l.name, meta: l.dist, photo: l.photo, bio: l.bio }))];
-      const q = query.toLowerCase().trim();
-      const filtered = q ? all.filter(p => p.name.toLowerCase().includes(q) || (p.bio && p.bio.toLowerCase().includes(q))) : all;
-      
-      const list = document.getElementById("searchPersonsResultList");
-      if (!list) return;
-      list.innerHTML = filtered.map(p => `
-        <div class="chat-drawer-item" onclick="openFreeChat('${p.name}', '${p.photo}'); closeSearchModal();">
-          <img src="${p.photo}" alt="${p.name}" />
-          <div class="chat-drawer-info">
-            <strong>${p.name}</strong>
-            <span>${p.meta || p.bio || 'Perfil de ejemplo'}</span>
-          </div>
-          <button class="topbar-btn" style="background:#10b981; color:#042f2e; font-weight:800; border:none; padding:4px 10px;">Chatear</button>
-        </div>
-      `).join("");
-    }
-
-    // Inicializar cajón
-    renderChatsDrawer();
-
-    
-    function openMapModal() { document.getElementById("mapModal").style.display = "flex"; }
-    function closeMapModal() { document.getElementById("mapModal").style.display = "none"; }
-    function openNotificationsModal() { document.getElementById("notifModal").style.display = "flex"; }
-    function closeNotificationsModal() { document.getElementById("notifModal").style.display = "none"; }
-
-    
-    function requestPrivateAccess() {
-      const chatMessages = document.getElementById("chatMessages");
-      chatMessages.innerHTML += `<div class="msg me">🔑 He solicitado ver tu Álbum Privado protegido.</div>`;
-      showToast("🔒 Solicitud de acceso enviada");
-      setTimeout(() => {
-        chatMessages.innerHTML += `
-          <div class="msg them" style="border:1px solid #10b981; background:rgba(16,185,129,0.1);">
-            <div>🔓 <strong>¡Acceso Concedido!</strong></div>
-            <div style="font-size:11px; margin-top:4px;">(Mensaje de demostración) Así se desbloquearía un álbum privado, sin coste.</div>
-          </div>
-        `;
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-        showToast("🔓 ¡Álbum privado desbloqueado!");
-      }, 1200);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    
-    function openAntiBotModal() { document.getElementById("antiBotModal").style.display = "flex"; }
-    function closeAntiBotModal() { document.getElementById("antiBotModal").style.display = "none"; }
-
-    renderCard();
+        renderCard();
       }, 240);
     }
 
@@ -1660,137 +1318,8 @@
         return;
       }
       currentIndex = historyStack.pop();
-      
-    // --- GESTIÓN DE CHATS ACTIVOS / PRESENTADOS ---
-    const activeConversations = [
-      { name: "Lucía, 29", photo: "avatares/perfil-09.svg", lastMsg: "¡Hola! Qué bien poder hablar y mandarnos fotos gratis 😊" },
-      { name: "Elena, 32", photo: "avatares/perfil-05.svg", lastMsg: "Me encanta la fotografía y las escapadas de fin de semana" },
-      { name: "Paula, 30", photo: "avatares/perfil-07.svg", lastMsg: "Te mandé un saludo por aquí, cuando quieras charlamos" },
-      { name: "Sofía, 31", photo: "avatares/perfil-02.svg", lastMsg: "La puesta de sol en Castro hoy ha sido increíble ⛵" }
-    ];
 
-    function renderChatsDrawer() {
-      const container = document.getElementById("chatsDrawerList");
-      if (!container) return;
-      container.innerHTML = activeConversations.map(c => `
-        <div class="chat-drawer-item" onclick="openFreeChat('${c.name}', '${c.photo}'); toggleChatsDrawer();">
-          <img src="${c.photo}" alt="${c.name}" />
-          <div class="chat-drawer-info">
-            <strong>${c.name}</strong>
-            <span>${c.lastMsg}</span>
-          </div>
-          <span style="font-size:11px; color:#10b981; font-weight:700;">Hablar</span>
-        </div>
-      `).join("");
-      const countBadge = document.getElementById("chatDrawerCount");
-      if (countBadge) countBadge.textContent = activeConversations.length;
-    }
-
-    function toggleChatsDrawer() {
-      const d = document.getElementById("chatsDrawer");
-      if (!d) return;
-      if (d.style.display === "flex") {
-        d.style.display = "none";
-      } else {
-        renderChatsDrawer();
-        d.style.display = "flex";
-      }
-    }
-
-    // --- MI PERFIL (ISMAEL GONZÁLEZ MARTÍN) ---
-    function openMyProfileModal() {
-      document.getElementById("myProfileModal").style.display = "flex";
-    }
-
-    function closeMyProfileModal() {
-      document.getElementById("myProfileModal").style.display = "none";
-    }
-
-    function saveMyProfileChanges() {
-      const bio = document.getElementById("myProfileBio").value;
-      localStorage.setItem("chispa_ismael_bio", bio);
-      closeMyProfileModal();
-      showToast("✔️ ¡Perfil de Ismael González Martín actualizado!");
-    }
-
-    function addPhotoToMyBook(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const grid = document.getElementById("myPhotoBookGrid");
-        const newDiv = document.createElement("div");
-        newDiv.className = "photo-book-item";
-        newDiv.style.backgroundImage = `url('${e.target.result}')`;
-        grid.insertBefore(newDiv, grid.lastElementChild);
-        document.getElementById("myAvatarImg").src = e.target.result;
-        showToast("📸 ¡Nueva foto añadida a tu book!");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // --- BUSCAR PERSONA EN CONCRETO ---
-    function openSearchModal() {
-      document.getElementById("searchPersonModal").style.display = "flex";
-      filterPersonsList("");
-      document.getElementById("searchPersonInput").focus();
-    }
-
-    function closeSearchModal() {
-      document.getElementById("searchPersonModal").style.display = "none";
-    }
-
-    function filterPersonsList(query) {
-      const all = [...profiles, ...incomingLikes.map(l => ({ name: l.name, meta: l.dist, photo: l.photo, bio: l.bio }))];
-      const q = query.toLowerCase().trim();
-      const filtered = q ? all.filter(p => p.name.toLowerCase().includes(q) || (p.bio && p.bio.toLowerCase().includes(q))) : all;
-      
-      const list = document.getElementById("searchPersonsResultList");
-      if (!list) return;
-      list.innerHTML = filtered.map(p => `
-        <div class="chat-drawer-item" onclick="openFreeChat('${p.name}', '${p.photo}'); closeSearchModal();">
-          <img src="${p.photo}" alt="${p.name}" />
-          <div class="chat-drawer-info">
-            <strong>${p.name}</strong>
-            <span>${p.meta || p.bio || 'Perfil de ejemplo'}</span>
-          </div>
-          <button class="topbar-btn" style="background:#10b981; color:#042f2e; font-weight:800; border:none; padding:4px 10px;">Chatear</button>
-        </div>
-      `).join("");
-    }
-
-    // Inicializar cajón
-    renderChatsDrawer();
-
-    
-    function openMapModal() { document.getElementById("mapModal").style.display = "flex"; }
-    function closeMapModal() { document.getElementById("mapModal").style.display = "none"; }
-    function openNotificationsModal() { document.getElementById("notifModal").style.display = "flex"; }
-    function closeNotificationsModal() { document.getElementById("notifModal").style.display = "none"; }
-
-    
-    function requestPrivateAccess() {
-      const chatMessages = document.getElementById("chatMessages");
-      chatMessages.innerHTML += `<div class="msg me">🔑 He solicitado ver tu Álbum Privado protegido.</div>`;
-      showToast("🔒 Solicitud de acceso enviada");
-      setTimeout(() => {
-        chatMessages.innerHTML += `
-          <div class="msg them" style="border:1px solid #10b981; background:rgba(16,185,129,0.1);">
-            <div>🔓 <strong>¡Acceso Concedido!</strong></div>
-            <div style="font-size:11px; margin-top:4px;">(Mensaje de demostración) Así se desbloquearía un álbum privado, sin coste.</div>
-          </div>
-        `;
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-        showToast("🔓 ¡Álbum privado desbloqueado!");
-      }, 1200);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    
-    function openAntiBotModal() { document.getElementById("antiBotModal").style.display = "flex"; }
-    function closeAntiBotModal() { document.getElementById("antiBotModal").style.display = "none"; }
-
-    renderCard();
+      renderCard();
       showToast("⏪ Perfil anterior recuperado gratis");
     }
 
@@ -1956,6 +1485,64 @@
     
     function openAntiBotModal() { document.getElementById("antiBotModal").style.display = "flex"; }
     function closeAntiBotModal() { document.getElementById("antiBotModal").style.display = "none"; }
+
+    function toggleOledMode() {
+      const isOled = document.body.classList.toggle("pure-oled");
+      const btn = document.getElementById("darkModeBtn");
+      if (isOled) {
+        document.body.style.background = "#000000";
+        btn.innerHTML = "✨ Modo Oscuro Puro (Activo)";
+        btn.style.borderColor = "#10b981";
+        btn.style.color = "#6ee7b7";
+        showToast("🌙 Modo Oscuro OLED activado (Negro Puro)");
+      } else {
+        document.body.style.background = "#06070a";
+        btn.innerHTML = "🌙 Modo Oscuro OLED";
+        btn.style.borderColor = "#a855f7";
+        btn.style.color = "#d8b4fe";
+      }
+    }
+
+    
+    
+    const profileVisitors = [
+      { clue: "Una persona de Castro Urdiales ha pasado 2 minutos leyendo tu biografía y tus gustos por el mar.", time: "Hace 14 min", dist: "A 1,2 km", name: "Lucía, 29", photo: "avatares/perfil-09.svg" },
+      { clue: "Alguien ha abierto tu foto del puerto y le ha llamado la atención tu estilo.", time: "Hace 40 min", dist: "A 2,5 km", name: "Elena, 32", photo: "avatares/perfil-05.svg" },
+      { clue: "Una visitante ha vuelto a mirar tu perfil por segunda vez hoy.", time: "Hace 2 horas", dist: "A 3 km", name: "Paula, 30", photo: "avatares/perfil-07.svg" }
+    ];
+
+    function renderProfileVisitors() {
+      const container = document.getElementById("visitorsListContainer");
+      if (!container) return;
+      container.innerHTML = profileVisitors.map((v, i) => `
+        <div class="chat-drawer-item" style="border:1px dashed rgba(234,179,8,0.4); background:rgba(234,179,8,0.06); padding:12px;">
+          <div style="width:44px; height:44px; border-radius:50%; background:radial-gradient(circle, #ca8a04 0%, #1e293b 100%); display:flex; align-items:center; justify-content:center; font-size:20px; border:2px solid #eab308;">
+            🕵️
+          </div>
+          <div class="chat-drawer-info">
+            <strong style="color:#fde047; font-size:12px;">Pista Secreta #${i+1} · ${v.dist}</strong>
+            <span style="color:#e2e8f0; font-size:11px; white-space:normal;">${v.clue}</span>
+            <span style="font-size:10px; color:#94a3b8; margin-top:2px;">Detectado: ${v.time}</span>
+          </div>
+          <button class="topbar-btn" style="background:#eab308; color:#000; font-weight:900; border:none; padding:6px 12px; font-size:11px;" onclick="revealVisitor('${v.name}', '${v.photo}')">Desvelar 🔍</button>
+        </div>
+      `).join("");
+    }
+
+    function revealVisitor(name, photo) {
+      openFreeChat(name, photo);
+      closeProfileVisitorsModal();
+      showToast(`✨ ¡Misterio resuelto! La persona que te miraba era ${name}`);
+    }
+
+    function openProfileVisitorsModal() {
+      renderProfileVisitors();
+      document.getElementById("profileVisitorsModal").style.display = "flex";
+    }
+
+    function closeProfileVisitorsModal() {
+      document.getElementById("profileVisitorsModal").style.display = "none";
+    }
 
     renderCard();
     renderLikes();
@@ -2268,8 +1855,8 @@
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-          <span style="font-size:11px; color:#f472b6;">✉️ Llega directo al equipo de El Crisol</span>
-          <button type="submit" class="register-cta-btn" style="background:#db2777;">Enviar Sugerencia</button>
+          <span style="font-size:11px; color:#f472b6;">📝 Se guarda solo en este navegador</span>
+          <button type="submit" class="register-cta-btn" style="background:#db2777;">Guardar sugerencia</button>
         </div>
       </form>
     </div>
@@ -2300,14 +1887,14 @@
   <footer class="honest-footer">
     <section class="honest-card" id="lista-espera">
       <h2>🔔 Avísame cuando abra</h2>
-      <p>Chispa Real aún no está en marcha. Déjanos tu correo y te escribiremos una sola vez, el día que abra.</p>
+      <p id="waitlistIntro" hidden>Chispa Real aún no está en marcha. Déjanos tu correo y te escribiremos una sola vez, el día que abra.</p>
       <form id="waitlistForm" hidden>
         <label for="waitlistEmail" style="display:block; margin-top:10px; font-weight:700;">Tu correo</label>
         <input type="email" id="waitlistEmail" name="email" required autocomplete="email" placeholder="tu@correo.com" />
         <button type="submit">Apuntarme a la lista</button>
         <small>Solo usaremos tu correo para avisarte de la apertura. Puedes pedir que lo borremos cuando quieras.</small>
       </form>
-      <p id="waitlistClosed"><strong>La lista de espera se abrirá muy pronto.</strong></p>
+      <p id="waitlistClosed">Chispa Real aún no está en marcha y <strong>todavía no recogemos correos</strong>: no queremos pedirte un dato que aún no podemos guardar bien. La lista de espera se abrirá en esta misma página.</p>
       <p id="waitlistMsg" role="status" style="margin-top:10px; font-weight:700;"></p>
     </section>
 
@@ -2323,8 +1910,8 @@
 
     <section class="honest-card">
       <h2>✨ Del mismo equipo</h2>
-      <p><strong>AlmaClara</strong>: compañera con IA para ordenar emociones y poner límites sanos. <em>Próximamente.</em></p>
-      <p style="margin-top:8px;"><strong>CineAmor</strong>: vuestra historia convertida en una película animada de regalo. <em>Próximamente.</em></p>
+      <p><a href="https://almaclara.vercel.app" target="_blank" rel="noopener"><strong>AlmaClara</strong> ↗</a>: compañera con IA para ordenar emociones y poner límites sanos.</p>
+      <p style="margin-top:8px;"><a href="https://cineamor.vercel.app" target="_blank" rel="noopener"><strong>CineAmor</strong> ↗</a>: vuestra historia convertida en una película animada de regalo.</p>
     </section>
   </footer>
 
@@ -2339,6 +1926,7 @@
       const msg = document.getElementById("waitlistMsg");
       if (!WAITLIST_ENDPOINT) return;
       form.hidden = false;
+      document.getElementById("waitlistIntro").hidden = false;
       document.getElementById("waitlistClosed").hidden = true;
 
       form.addEventListener("submit", async (e) => {
